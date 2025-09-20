@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lluvia de Flores Amarillas</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      overflow: hidden;
+      position: relative;
+    }
+    .estrella {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: parpadeo 2s infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes parpadeo {
+      from { opacity: 0.3; }
+      to { opacity: 1; }
+    }
+    .texto-central {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #ffe066;
+      font-size: 2.5rem;
+      font-family: 'Segoe Script', 'Comic Sans MS', cursive, sans-serif;
+      text-shadow: 0 0 20px #fff, 0 0 8px #ffd700;
+      z-index: 10;
+      text-align: center;
+      user-select: none;
+      pointer-events: none;
+    }
+    .flor-lluvia {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      pointer-events: none;
+      animation: caer 6s linear infinite;
+      z-index: 2;
+    }
+    .petalo-lluvia {
+      width: 20px;
+      height: 40px;
+      background: linear-gradient(to top, #ffe066 70%, #ffd700 100%);
+      border-radius: 50% 50% 40% 40% / 80% 80% 20% 20%;
+      position: absolute;
+      left: 20px;
+      top: 0px;
+      transform-origin: 50% 40px;
+      box-shadow: 0 0 6px #fff70088;
+    }
+    .centro-lluvia {
+      width: 24px;
+      height: 24px;
+      background: radial-gradient(circle at 60% 40%, #ffae00 80%, #ff8800 100%);
+      border-radius: 50%;
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      z-index: 1;
+      box-shadow: 0 0 10px #ffae0088;
+      border: 2px solid #fff700;
+    }
+    @keyframes caer {
+      0% {
+        top: -70px;
+        opacity: 0.7;
+        transform: rotate(0deg) scale(1);
+      }
+      80% {
+        opacity: 1;
+      }
+      100% {
+        top: 100vh;
+        opacity: 0.5;
+        transform: rotate(360deg) scale(1.1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Texto central -->
+  <div class="texto-central">Feliz 6 meses princesa</div>
+  <!-- Fondo de estrellas -->
+  <script>
+    // Genera estrellas aleatorias
+    for(let i=0; i<80; i++){
+      const estrella = document.createElement('div');
+      estrella.className = 'estrella';
+      const size = Math.random() * 2.5 + 1;
+      estrella.style.width = size + 'px';
+      estrella.style.height = size + 'px';
+      estrella.style.top = (Math.random() * 100) + 'vh';
+      estrella.style.left = (Math.random() * 100) + 'vw';
+      estrella.style.animationDelay = (Math.random()*2) + 's';
+      document.body.appendChild(estrella);
+    }
+    // Función para crear una flor amarilla
+    function crearFlorLluvia(delay, left) {
+      const flor = document.createElement('div');
+      flor.className = 'flor-lluvia';
+      flor.style.left = left + 'vw';
+      flor.style.animationDelay = delay + 's';
+
+      // Crear pétalos
+      for (let i = 0; i < 6; i++) {
+        const petalo = document.createElement('div');
+        petalo.className = 'petalo-lluvia';
+        petalo.style.transform = `rotate(${i * 60}deg)`;
+        flor.appendChild(petalo);
+      }
+      // Centro de la flor
+      const centro = document.createElement('div');
+      centro.className = 'centro-lluvia';
+      flor.appendChild(centro);
+
+      document.body.appendChild(flor);
+    }
+
+    // Generar varias flores con posiciones y delays aleatorios
+    for (let i = 0; i < 30; i++) {
+      const delay = Math.random() * 6;
+      const left = Math.random() * 95;
+      crearFlorLluvia(delay, left);
+    }
+  </script>
+</body>
+</html>
